@@ -1,0 +1,102 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Inventory API",
+    "version": "1.0.0",
+    "description": "API для сервісу інвентаризації (Лабораторна №6)"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000"
+    }
+  ],
+  "paths": {
+    "/inventory": {
+      "get": {
+        "summary": "Отримати список всіх речей",
+        "responses": {
+          "200": { "description": "Успішна відповідь" }
+        }
+      }
+    },
+    "/inventory/{id}": {
+      "get": {
+        "summary": "Отримати інформацію про річ за ID",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Знайдено" },
+          "404": { "description": "Не знайдено" }
+        }
+      },
+      "put": {
+        "summary": "Оновити назву або опис",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string" },
+                  "description": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Оновлено" }
+        }
+      },
+      "delete": {
+        "summary": "Видалити річ",
+        "parameters": [
+           { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": { "200": { "description": "Видалено" } }
+      }
+    },
+    "/register": {
+      "post": {
+        "summary": "Реєстрація нової речі (Upload photo)",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "inventory_name": { "type": "string" },
+                  "description": { "type": "string" },
+                  "photo": { "type": "string", "format": "binary" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Створено" }
+        }
+      }
+    },
+    "/search": {
+      "post": {
+        "summary": "Пошук речі",
+        "requestBody": {
+          "content": {
+            "application/x-www-form-urlencoded": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "id": { "type": "string" },
+                  "includePhoto": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "Результат пошуку" } }
+      }
+    }
+  }
+}

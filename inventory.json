@@ -1,0 +1,44 @@
+[
+  {
+    "id": "1764266064049",
+    "name": "Ноутбук",
+    "description": "Робочий",
+    "photo": "1764266064044-387531342.jpg"
+  },
+  {
+    "id": "1764268334416",
+    "name": "Test Item",
+    "description": "My test description",
+    "photo": "1764268334410-84177747.jpg"
+  },
+  {
+    "id": "1764268450405",
+    "name": "Телефон",
+    "description": "Робочий",
+    "photo": "1764268450400-587653787.webp"
+  },
+  {
+    "id": "1764921086553",
+    "name": "ПК",
+    "description": "аоліів",
+    "photo": "1764921086542-421258313.jfif"
+  },
+  {
+    "id": "1764921114716",
+    "name": "Test Item",
+    "description": "My test description",
+    "photo": "1764921114699-431897772.jfif"
+  },
+  {
+    "id": "1764921180689",
+    "name": "ПК",
+    "description": "аоліів",
+    "photo": null
+  },
+  {
+    "id": "1764921243436",
+    "name": "ПК",
+    "description": "аіваів",
+    "photo": "1764921243420-72518416.jpg"
+  }
+]
